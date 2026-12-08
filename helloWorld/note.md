@@ -69,3 +69,17 @@ bir gruptaki ölçümlerin diğer gruptaki ölçümlerle hiçbir bağlantısın�
 veri ve değişkenlere ilişkisel analizler (tek örneklem/örneklem grupları bazında) veya grup karşılaştırmaları (tek örneklem/çok örneklem) gibi testler yapılabilir. böylece elimizdeki örneklemden yola çıkarak popülasyon hakkında belirli olasılıklarla yorum yapabiliriz.
 
 verilerin parametrik olup olmaması seçeceğimiz istatistiksel test açısından önemlidir. elimizde parametrik veriler var ise dağılım çeşidine göre verilerin şeklini, konumunu ve tüm olasılıkları belirli matematiksel parametrelerle tanımlayabiliriz (matematiksel fonksiyon gibi, elimizdeki değişkenlerle sonucu bulabiliriz). **parametrik yaklaşım ile verileri belirli bir matematiksel kalıba (genelde normal dağılıma) uyduğunu varsayarız ve az veriyle güçlü tahminler yapabiliriz. parametrik olmayan verileri matematiksel olarak teorik bir şekle sokamayacağımızı varsayar ve verinin sıralamaları veya medyanı ile işlem yaparız. aşırı çarpık veya aykırı değer içeren verilerde daha güvenilirdir.**
+
+------------------------------------------------------------------------
+
+## istatistiksel testler
+
+### normallik testleri
+
+shapiro-wilk ve kolmogrov simirnov testleri ile normalliği test edebiliriz. **örneklem boyutu 30'dan küçük ise kolmogrov simirnov testi, 30'dan büyük ise shapiro-wilk testleri yapılır.**
+
+H0: dağılım normal dağılıma eşittir.
+
+H1: dağılım normal dağılıma eşit değildir.
+
+p \> 0.05 ise H0 hipotezi reddedilemez. (%95 güvenle)
