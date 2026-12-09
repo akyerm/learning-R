@@ -36,3 +36,50 @@ for(i in 1:50) {
 mean(sonuclar) # ortalama p değerimiz 0.4355, normal dağılıyor
 any(sonuclar < 0.05) # 0.05'ten küçük bir değer yok, normal dağılıyor
 
+##################################################################
+
+# t testi
+df <- iris
+hist(iris$Sepal.Length)
+shapiro.test(iris$Sepal.Length) # normalliğe bakıyoruz
+t.test(x = iris$Sepal.Length, mu = 3, alternative = "two.sided", conf.level = 0.95) 
+# H0: sepal.length ortalaması 3'e eşittir
+# Ha: sepal.length ortalaması 3'e eşit değildir (two-sided)
+# p < 0.05 çıkıyor, Ha kabul edilir.
+# güven aralığına göre 5.709732 ve 5.976934 arası değerler p > 0.05 çıkıyor
+
+t.test(x = iris$Sepal.Length, mu = 5.8, alternative = "two.sided", conf.level = 0.95) 
+# H0: sepal.length ortalaması 5.8'e eşittir
+# Ha: sepal.length ortalaması 5.8'e eşit değildir (two-sided)
+# p > 0.05 çıkıyor, H0 kabul edilir.
+
+t.test(x = iris$Sepal.Length, mu = 3, alternative = "less", conf.level = 0.95) 
+# H0: sepal.length ortalaması 3' eşit veya büyüktür
+# Ha: sepal.length ortalaması 3'ten küçüktür (one-sided)
+# p = 1 çıkıyor, H0 kabul edilir.
+
+t.test(x = iris$Sepal.Length, mu = 3, alternative = "greater", conf.level = 0.95) 
+# H0: sepal.length ortalaması 3' eşit veya küçüktür
+# Ha: sepal.length ortalaması 3'ten büyüktür (one-sided)
+# p < 0.05 çıkıyor, Ha kabul edilir.
+
+# büyük verilerde t testi, n = 100
+df <- read.csv("data/StudentsPerformance.csv")
+mean(df$math.score) # 66.089
+t.test(df$math.score, mu = 70) # ortalamanın 70 olamayacağını söylüyor
+
+# random örneklemler alarak t testi yapabiliriz
+orneklem1 <- sample(df$math.score, 50)
+t.test(orneklem1, mu = 70) # p = 0.21, ort. 70'e eşit olduğunu söylüyor.
+
+orneklem2 <- sample(df$math.score, 50)
+t.test(orneklem2, mu = 70) # p = 0.97, ort. 70'e eşit olduğunu söylüyor.
+
+sonuclar <- numeric(50)
+for(i in 1:50) {
+  ornek <- sample(df$math.score, size = 50)
+  sonuc <- t.test(ornek, mu = 70)
+  sonuclar[i] = sonuc["p.value"]
+}
+
+mean(as.numeric(sonuclar))

@@ -83,3 +83,17 @@ H0: dağılım normal dağılıma eşittir.
 H1: dağılım normal dağılıma eşit değildir.
 
 p \> 0.05 ise H0 hipotezi reddedilemez. (%95 güvenle)
+
+------------------------------------------------------------------------
+
+### tek örneklem t-testi (student's t test)
+
+tek bir örneklemin aritmetik ortalamasının önceden bilinen veya teorik olarak kabul edilen sabit bir referans değerinden istatistiksel olarak anlamlı düzeyde farklı olup olmadığını test eden hipotez testidir. **eldeki örneklem dışarıdaki sabit bir değer standart ile karşılaştırılır.**
+
+**bağımsız seçilen ve normal dağılan bir örneklemde, sürekli sayısal değişkene uygulanabilir. (normallik sağlanmazsa tek örneklem wilcoxon işaretli sıralar testi kullanılır)**
+
+H0: örneklemin geldiği evrenin ortalaması referans değere eşittir.
+
+**H1: örneklemin geldiği evren ortalaması referans değere eşit değildir (çift yönlü) veya örneklemin geldiği evren ortalaması referans değerden büyüktür / küçüktür (tek yönlü)**
+
+p \> 0.05 ise H0 hipotezi reddedilemez. (%95 güvenle)
