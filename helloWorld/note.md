@@ -97,3 +97,15 @@ H0: örneklemin geldiği evrenin ortalaması referans değere eşittir.
 **H1: örneklemin geldiği evren ortalaması referans değere eşit değildir (çift yönlü) veya örneklemin geldiği evren ortalaması referans değerden büyüktür / küçüktür (tek yönlü)**
 
 p \> 0.05 ise H0 hipotezi reddedilemez. (%95 güvenle)
+
+------------------------------------------------------------------------
+
+### wilcoxon işaretli sıra testi
+
+**normal dağılımın sağlanmadığı** tek bir örneklemin **medyanını** sabit bir referans değerle kıyaslamak veya bağımlı iki ölçüm arasındaki farkı test etmek için kullanılır. **tek örneklem t-testi ve eşleştirilmiş (paired) t-testinin normal dağılmayan verilerdeki karşılığıdır. veriler sıralı veya sürekli sayısal ölçekte olmalıdır.**
+
+H0: örneklemin medyanı referans değere eşittir.
+
+H1: örneklemin medyanı referans değerden farklıdır.
+
+p \> 0.05 ise H0 hipotezi reddedilemez. (%95 güvenle)

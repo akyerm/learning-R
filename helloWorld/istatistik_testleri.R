@@ -1,4 +1,4 @@
-# shapiro-wilk
+# SHAPIRO-WILK
 veri <- read.csv("data/its_veriler.csv")
 hist(iris$Sepal.Length)
 shapiro.test(x = iris$Sepal.Length) # p = 0.01, normal dağılmamış
@@ -38,7 +38,7 @@ any(sonuclar < 0.05) # 0.05'ten küçük bir değer yok, normal dağılıyor
 
 ##################################################################
 
-# t testi
+# T-TEST
 df <- iris
 hist(iris$Sepal.Length)
 shapiro.test(iris$Sepal.Length) # normalliğe bakıyoruz
@@ -83,3 +83,26 @@ for(i in 1:50) {
 }
 
 mean(as.numeric(sonuclar))
+
+#####################################
+
+# WILCOXON İŞARETLİ SIRALAR TESTİ, TEK ORNEKLEM
+
+?wilcox.test 
+# H0: medyan <mu>ye eşittir
+# Ha: medyan <mu>ye eşit değildir
+
+data <- warpbreaks
+hist(data$breaks) # normal dağılmıyor, sağa çarpık
+shapiro.test(data$breaks) # p < 0.01
+
+wilcox.test(x = data$breaks, mu = 40) 
+median(data$breaks) # 26
+
+wilcox.test(x = data$breaks, mu = 40, alternative = "less") 
+# Ha: medyan 40'tan küçüktür
+# p < 0.01 oluyor, Ha kabul edilir.
+
+wilcox.test(x = data$breaks, mu = 40, alternative = "greater") 
+# Ha: medyan 40'tan büyüktür
+# p = 1 oluyor, Ha reddedilir.
