@@ -109,3 +109,35 @@ H0: örneklemin medyanı referans değere eşittir.
 H1: örneklemin medyanı referans değerden farklıdır.
 
 p \> 0.05 ise H0 hipotezi reddedilemez. (%95 güvenle)
+
+------------------------------------------------------------------------
+
+### bağımsız iki örneklem testi
+
+birbirinden tamamen ayrı iki farklı grubun ortalamaları arasındaki farkın şans eseri mi yoksa gerçek ve istatistiksel olarak anlamlı bir fark mı olduğunu ölçen hipotez testidir. **(örnek olarak yeni bir ilacı alan 40 hasta ile plasebo alan tamamen farklı 40 hastanın kan basıncı değerlerini karşılaştırmak)** iki örneklem de birbirinden bağımsız olmalıdır, iki örneklem de normal dağılmalıdır. örneklem verileri popülasyondan rastgele seçilmeli ve sürekli olmalıdır. **iki örneklemin varyansları homojen olmalıdır.**
+
+H0: A grubunun ortalaması B grubuna eşittir.
+
+Ha: A grubunun ortalaması B grubuna eşit değildir.
+
+p \> 0.05 ise H0 hipotezi reddedilemez. (%95 güvenle)
+
+------------------------------------------------------------------------
+
+### homojen varyanslılık testleri
+
+varyans, standart sapmanın karesi olup veri setindeki verilerin ne kadar ortalamadan saçıldığını gösterir. homojen varyanslılık karşılaştırılan farklı grupların verilerinin kendi ortalamaları etrafında **benzer genişlikte yayılmasıdır yani grupların gerçek popülasyon varyanslarının yaklaşık olarak eşit olmasıdır.**
+
+#### bartlett testi
+
+birden fazla bağımsız değişken üzerine uygulanabilir. veriler normal dağılım gösterdiğinde tercih edilebilir.
+
+#### levene testi
+
+tek bir bağımsız değişken üzerine uygulanabilir. veriler normal dağılmadığında tercih edilebilir.
+
+#### fligner-killeen testi
+
+birden fazla bağımsız değişken üzerine uygulanabilir. daha çok non-parametrik bir testtir.
+
+------------------------------------------------------------------------
